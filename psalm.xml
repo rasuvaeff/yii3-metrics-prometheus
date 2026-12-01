@@ -14,4 +14,12 @@
             <directory name="vendor"/>
         </ignoreFiles>
     </projectFiles>
+    <issueHandlers>
+        <!-- Redis EVALSHA addresses a cached script by its SHA-1: the algorithm is fixed by the protocol, not chosen for security. -->
+        <WeakHash>
+            <errorLevel type="info">
+                <file name="src/Internal/AbstractEvalShaClient.php"/>
+            </errorLevel>
+        </WeakHash>
+    </issueHandlers>
 </psalm>

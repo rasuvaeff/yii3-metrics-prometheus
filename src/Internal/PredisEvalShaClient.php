@@ -50,7 +50,8 @@ final class PredisEvalShaClient extends AbstractEvalShaClient
     {
         $this->predis = new Client(
             array_merge(self::DEFAULT_PARAMETERS, $parameters),
-            array_merge(self::DEFAULT_OPTIONS, $options),
+            // a returned error would go unnoticed here and in the promphp client
+            array_merge(self::DEFAULT_OPTIONS, $options, ['exceptions' => true]),
         );
 
         parent::__construct(PromphpPredisClient::fromExistingConnection($this->predis));

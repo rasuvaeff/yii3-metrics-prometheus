@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.2 — 2026-12-31
+
+- **Fixed:** metrics are no longer lost when the Predis options have `exceptions => false`. The client then returned the `NOSCRIPT` error, it was taken for success, and the script was never loaded. The storage now always uses a client that throws; the option has no effect (#49).
+
 ## 2.3.1 — 2026-12-01
 
 - `ext-filter` is now declared in `require` (`StorageFactory` uses `filter_var()`); Psalm 7.24 reports it as `MissingExtensionRequirement`. The extension is enabled by default in PHP builds. The Redis EVALSHA client's `sha1()` call is reported by Psalm 7.11+ as `WeakHash`; EVALSHA addresses scripts by SHA-1 by protocol, so `psalm.xml` lowers that issue to `info` for that one file, and `vimeo/psalm` is raised to `^7.11`, the first version that knows the issue name.

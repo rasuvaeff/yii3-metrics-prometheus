@@ -53,6 +53,21 @@ final class PredisEvalShaClientTest
         ]);
     }
 
+    public function errorsAreThrownEvenIfTheOptionsTurnExceptionsOff(): void
+    {
+        $connection = null;
+        $client = $this->client($connection, ['NOSCRIPT No matching script', 'ERR something broke'], options: ['exceptions' => false]);
+
+        try {
+            $client->eval('return 1', ['key'], 1);
+            Assert::fail('expected a ServerException');
+        } catch (ServerException $exception) {
+            Assert::same($exception->getMessage(), 'ERR something broke');
+        }
+
+        Assert::same(array_column($connection?->commands ?? [], 0), ['EVALSHA', 'EVAL']);
+    }
+
     public function propagatesOtherServerErrorsWithoutFallback(): void
     {
         $connection = null;
